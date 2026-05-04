@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Cokeheads Content Hub</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --panel: #ffffff;
+      --text: #171717;
+      --muted: #6f6a62;
+      --line: #e7e0d5;
+      --soft: #f1ece4;
+      --dark: #111111;
+      --accent: #a47551;
+      --accent-dark: #6d4c35;
+      --success: #2f7d59;
+      --danger: #a64646;
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(17, 17, 17, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+    }
+
+    .sidebar {
+      background: rgba(255, 255, 255, 0.82);
+      border-right: 1px solid var(--line);
+      padding: 24px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      margin-bottom: 28px;
+    }
+
+    .brand-kicker {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .brand h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      line-height: 1;
+      margin: 0;
+      letter-spacing: -0.04em;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav button {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 12px 14px;
+      text-align: left;
+      border-radius: 14px;
+      transition: 0.2s ease;
+    }
+
+    .nav button.active,
+    .nav button:hover {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    .sidebar-footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .main {
+      padding: 28px;
+      max-width: 1400px;
+      width: 100%;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .mobile-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .page-title h2 {
+      margin: 0;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+
+    .page-title p {
+      margin: 6px 0 0;
+      color: var(--muted);
+    }
+
+    .api-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      max-width: 560px;
+      width: 100%;
+    }
+
+    .api-card input {
+      flex: 1;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: var(--soft);
+      min-width: 0;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      background: var(--dark);
+      color: #fff;
+      transition: 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn.secondary {
+      background: var(--soft);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .btn.accent {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .stat {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      margin-top: 6px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-row.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .ai-output {
+      white-space: pre-wrap;
+      background: #111;
+      color: #f7f5f0;
+      border-radius: 16px;
+      padding: 18px;
+      min-height: 140px;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .item-title {
+      font-weight: 700;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      background: var(--soft);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    .tabs {
+      display: none;
+    }
+
+    .section {
+      display: none;
+      animation: fade 0.2s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .mini-note {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .day {
+      min-height: 120px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      font-size: 12px;
+    }
+
+    .day strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .progress {
+      height: 10px;
+      width: 100%;
+      background: var(--soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .bar {
+      height: 100%;
+      background: var(--dark);
+      width: 0%;
+    }
+
+    .empty {
+      color: var(--muted);
+      padding: 14px;
+      background: #fff;
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 980px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+        position: fixed;
+        z-index: 20;
+        width: min(86vw, 320px);
+        left: 0;
+        top: 0;
+      }
+
+      .sidebar.open {
+        display: block;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .grid.two,
+      .grid.three,
+      .form-row,
+      .form-row.three {
+        grid-template-columns: 1fr;
+      }
+
+      .main {
+        padding: 18px;
+      }
+
+      .calendar {
+        grid-template-columns: 1fr;
+      }
+
+      .api-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-kicker">Creator OS</div>
+        <h1>The Cokeheads Content Hub</h1>
+      </div>
+
+      <nav class="nav" id="nav"></nav>
+
+      <div class="sidebar-footer">
+        Built for Syd & Darian. Save your progress, plan daily content, track performance, and use Gemini as your AI content team.
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <button class="mobile-toggle" onclick="toggleSidebar()">☰ Menu</button>
+        <div class="page-title">
+          <h2 id="pageTitle">Dashboard</h2>
+          <p id="pageDesc">Your command center for daily content, goals, and AI direction.</p>
+        </div>
+
+        <div class="api-card">
+          <input id="apiKey" type="password" placeholder="Paste Gemini API key here" />
+          <button class="btn" onclick="saveApiKey()">Save Key</button>
+        </div>
+      </div>
+
+      <section id="Dashboard" class="section active">
+        <div class="grid three">
+          <div class="card">
+            <h3>Follower Goal</h3>
+            <p>Target by end of July/August</p>
+            <div class="stat">10K</div>
+            <div class="progress"><div class="bar" id="followerBar"></div></div>
+          </div>
+
+          <div class="card">
+            <h3>Posting Goal</h3>
+            <p>Recommended while solo</p>
+            <div class="stat">1–2/day</div>
+          </div>
+
+          <div class="card">
+            <h3>View Goal</h3>
+            <p>Per strong post</p>
+            <div class="stat">50K–100K</div>
+          </div>
+        </div>
+
+        <div class="grid two" style="margin-top:18px;">
+          <div class="card">
+            <h3>Today’s AI Brief</h3>
+            <textarea id="dailyContext" placeholder="Example: Gym day today. I am filming legs, no talking, cinematic but I need variety."></textarea>
+            <div class="actions">
+              <button class="btn accent" onclick="runGemini('dailyBrief')">Generate Daily Brief</button>
+              <button class="btn secondary" onclick="copyPrompt('dailyBrief')">Copy Prompt</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>AI Output</h3>
+            <div class="ai-output" id="aiOutput">Your AI team output will appear here.</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <h3>Current Strategy</h3>
+          <p>
+            For the next 28 days, your goal is not just posting more. Your goal is testing different formats so your gym content stops looking the same.
+            Rotate POV, raw clips, cinematic edits, story captions, transformation/progress, and lifestyle buildup before the June 1 Syd & Darian merge.
+          </p>
+        </div>
+      </section>
+
+      <section id="Ideas" class="section">
+        <div class="grid two">
+          <div class="card">
+            <h3>Generate Ideas</h3>
+            <div class="form-row">
+              <div>
+                <label>Content type</label>
+                <select id="ideaType">
+                  <option>Gym vlog</option>
+                  <option>POV gym</option>
+                  <option>Raw workout clip</option>
+                  <option>Cinematic gym edit</option>
+                  <option>Storytelling without talking</option>
+                  <option>Lifestyle</option>
+                  <option>Couple content after June 1</option>
+                  <option>Business journey</option>
+                </select>
+              </div>
+              <div>
+                <label>Platform</label>
+                <select id="ideaPlatform">
+                  <option>TikTok</option>
+                  <option>Instagram Reels</option>
+                  <option>YouTube Shorts</option>
+                  <option>YouTube Longform</option>
+                </select>
+              </div>
+            </div>
+            <label>Extra context</label>
+            <textarea id="ideaContext" placeholder="Example: I only have gym footage today. I want it to feel luxury, clean, not cringe, no talking."></textarea>
+            <div class="actions">
+              <button class="btn accent" onclick="runGemini('ideas')">Ask Creative Director</button>
+              <button class="btn secondary" onclick="copyPrompt('ideas')">Copy Prompt</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Saved Ideas</h3>
+            <label>Idea title</label>
+            <input id="savedIdeaTitle" placeholder="Example: POV: discipline when nobody sees it" />
+            <label style="margin-top:10px;">Notes / shot list</label>
+            <textarea id="savedIdeaNotes"></textarea>
+            <div class="actions">
+              <button class="btn" onclick="addIdea()">Save Idea</button>
+              <button class="btn secondary" onclick="clearIdeas()">Clear Ideas</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <h3>Idea Bank</h3>
+          <div id="ideaList" class="list"></div>
+        </div>
+      </section>
+
+      <section id="Daily Plan" class="section">
+        <div class="grid two">
+          <div class="card">
+            <h3>Daily Content Plan</h3>
+            <div class="form-row">
+              <div>
+                <label>Date</label>
+                <input id="planDate" type="date" />
+              </div>
+              <div>
+                <label>Posting target</label>
+                <select id="postTarget">
+                  <option>1 post</option>
+                  <option>2 posts</option>
+                  <option>3 posts</option>
+                </select>
+              </div>
+            </div>
+            <label>What are you filming today?</label>
+            <textarea id="planContext" placeholder="Example: Upper body day, gym only, want 2 posts, no talking."></textarea>
+            <div class="actions">
+              <button class="btn accent" onclick="runGemini('dailyPlan')">Generate Plan</button>
+              <button class="btn" onclick="saveDailyPlan()">Save Daily Plan</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Saved Daily Plans</h3>
+            <div id="dailyPlanList" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="Content Calendar" class="section">
+        <div class="card">
+          <h3>28-Day Solo Content Calendar</h3>
+          <p class="mini-note">Use this as your structure until June 1. Each day should test a different angle, not the same gym montage.</p>
+          <div class="calendar" id="calendar"></div>
+        </div>
+      </section>
+
+      <section id="Analytics" class="section">
+        <div class="grid two">
+          <div class="card">
+            <h3>Log Video Performance</h3>
+            <div class="form-row">
+              <div>
+                <label>Platform</label>
+                <select id="metricPlatform">
+                  <option>TikTok</option>
+                  <option>Instagram Reels</option>
+                  <option>YouTube Shorts</option>
+                  <option>YouTube Longform</option>
+                </select>
+              </div>
+              <div>
+                <label>Format</label>
+                <select id="metricFormat">
+                  <option>POV</option>
+                  <option>Raw</option>
+                  <option>Cinematic</option>
+                  <option>Storytelling</option>
+                  <option>Lifestyle</option>
+                  <option>Couple</option>
+                  <option>Business</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row three">
+              <div><label>Views</label><input id="views" type="number" min="0" /></div>
+              <div><label>Likes</label><input id="likes" type="number" min="0" /></div>
+              <div><label>Follows gained</label><input id="follows" type="number" min="0" /></div>
+            </div>
+            <label>Video notes</label>
+            <textarea id="metricNotes" placeholder="Example: This was a raw set clip with overlay text."></textarea>
+            <div class="actions">
+              <button class="btn" onclick="addMetric()">Save Performance</button>
+              <button class="btn accent" onclick="runGemini('analytics')">Analyze What Works</button>
+              <button class="btn secondary" onclick="clearMetrics()">Clear Analytics</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Performance Summary</h3>
+            <div class="grid three">
+              <div class="item"><div class="pill">Videos</div><div class="stat" id="totalVideos">0</div></div>
+              <div class="item"><div class="pill">Views</div><div class="stat" id="totalViews">0</div></div>
+              <div class="item"><div class="pill">Follows</div><div class="stat" id="totalFollows">0</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <h3>Video Log</h3>
+          <div id="metricList" class="list"></div>
+        </div>
+      </section>
+
+      <section id="Brand Deals" class="section">
+        <div class="grid two">
+          <div class="card">
+            <h3>Brand Partnership Manager</h3>
+            <label>Brand / company</label>
+            <input id="brandName" placeholder="Example: Gymshark, Alphalete, local gym, supplement brand" />
+            <label style="margin-top:10px;">Why they fit</label>
+            <textarea id="brandFit"></textarea>
+            <div class="actions">
+              <button class="btn" onclick="addBrand()">Save Brand Lead</button>
+              <button class="btn accent" onclick="runGemini('brandPitch')">Generate Pitch</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Brand Leads</h3>
+            <div id="brandList" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="Community" class="section">
+        <div class="grid two">
+          <div class="card">
+            <h3>Community Manager</h3>
+            <label>Comment or DM you need to reply to</label>
+            <textarea id="communityText" placeholder="Paste a comment/DM here."></textarea>
+            <div class="actions">
+              <button class="btn accent" onclick="runGemini('community')">Generate Replies</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Daily Engagement Checklist</h3>
+            <div class="item">Reply to every comment within the first hour.</div>
+            <div class="item">Leave 10 thoughtful comments on similar creators’ posts.</div>
+            <div class="item">Pin the best comment or your own context comment.</div>
+            <div class="item">Turn good comments into tomorrow’s video ideas.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="Merchandise" class="section">
+        <div class="grid two">
+          <div class="card">
+            <h3>Merch / Product Manager</h3>
+            <label>Product idea</label>
+            <input id="productIdea" placeholder="Example: gym pump cover, digital fitness tracker, couple lifestyle merch" />
+            <label style="margin-top:10px;">Audience / reason</label>
+            <textarea id="productReason"></textarea>
+            <div class="actions">
+              <button class="btn" onclick="addProduct()">Save Product Idea</button>
+              <button class="btn accent" onclick="runGemini('merch')">Validate Product Idea</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Product Ideas</h3>
+            <div id="productList" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="June 1 Transition" class="section">
+        <div class="grid two">
+          <div class="card">
+            <h3>Syd → Syd & Darian Transition</h3>
+            <p>
+              The goal is to warm the audience up before June 1 so the merge does not feel random.
+              Start adding small hints now: future plans, relationship/lifestyle clips, business-building energy, and gym consistency.
+            </p>
+            <div class="actions">
+              <button class="btn accent" onclick="runGemini('transition')">Generate Transition Plan</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Transition Milestones</h3>
+            <div class="item"><strong>Now–May 15:</strong> Solo gym identity + hints of bigger lifestyle vision.</div>
+            <div class="item"><strong>May 16–May 31:</strong> Soft-launch couple/business/travel direction.</div>
+            <div class="item"><strong>June 1:</strong> Full Syd & Darian brand merge.</div>
+            <div class="item"><strong>June–August:</strong> Growth push toward 10K per platform.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const sections = [
+      "Dashboard",
+      "Ideas",
+      "Daily Plan",
+      "Content Calendar",
+      "Analytics",
+      "Brand Deals",
+      "Community",
+      "Merchandise",
+      "June 1 Transition"
+    ];
+
+    const descriptions = {
+      "Dashboard": "Your command center for daily content, goals, and AI direction.",
+      "Ideas": "Generate, save, and organize content ideas that stop your gym videos from looking the same.",
+      "Daily Plan": "Plan what to film and post today.",
+      "Content Calendar": "A 28-day solo content structure before the June 1 brand merge.",
+      "Analytics": "Track views, follows, and formats so the system learns what works.",
+      "Brand Deals": "Manage brands, pitches, and partnership ideas.",
+      "Community": "Turn comments, DMs, and audience replies into content and connection.",
+      "Merchandise": "Save and validate product ideas for future offers.",
+      "June 1 Transition": "Plan the shift from Syd on Air to Syd & Darian."
+    };
+
+    const state = {
+      ideas: JSON.parse(localStorage.getItem("ideas") || "[]"),
+      plans: JSON.parse(localStorage.getItem("plans") || "[]"),
+      metrics: JSON.parse(localStorage.getItem("metrics") || "[]"),
+      brands: JSON.parse(localStorage.getItem("brands") || "[]"),
+      products: JSON.parse(localStorage.getItem("products") || "[]")
+    };
+
+    function init() {
+      const nav = document.getElementById("nav");
+      nav.innerHTML = sections.map((section, index) =>
+        `<button class="${index === 0 ? "active" : ""}" onclick="showSection('${section}', this)">${section}</button>`
+      ).join("");
+
+      document.getElementById("apiKey").value = localStorage.getItem("geminiApiKey") || "";
+      document.getElementById("planDate").valueAsDate = new Date();
+
+      renderIdeas();
+      renderPlans();
+      renderMetrics();
+      renderBrands();
+      renderProducts();
+      renderCalendar();
+      updateStats();
+    }
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    function showSection(section, btn) {
+      document.querySelectorAll(".section").forEach(el => el.classList.remove("active"));
+      document.getElementById(section).classList.add("active");
+      document.querySelectorAll(".nav button").forEach(el => el.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.getElementById("pageTitle").textContent = section;
+      document.getElementById("pageDesc").textContent = descriptions[section] || "";
+      document.getElementById("sidebar").classList.remove("open");
+    }
+
+    function saveApiKey() {
+      const key = document.getElementById("apiKey").value.trim();
+      localStorage.setItem("geminiApiKey", key);
+      alert("Gemini API key saved locally in this browser.");
+    }
+
+    function getPrompt(type) {
+      const brandContext = `
+You are the AI team for The Cokeheads Content Hub.
+
+Creator context:
+- Current solo brand: Syd on Air
+- Future brand: Syd & Darian / The Future Cokeheads
+- Platforms now: TikTok and Instagram Reels
+- YouTube longform starts with Darian
+- Current content: gym vlog style, music, no talking, cinematic cuts to beat
+- Equipment/editing: Xtra Edge camera, iPhone, CapCut
+- Problem: gym videos are starting to look the same and views are low
+- Goal: 10K followers per platform by late July/August
+- View goal: 50K-100K on strong posts
+- Future direction: lifestyle, DITL, documenting business together, gym, travel, brand deals, own product, growth
+- Style: luxury clean, modern, not cringe, practical
+`;
+
+      const prompts = {
+        dailyBrief: `${brandContext}
+Act as my full AI content team: creative director, strategist, social media manager, project manager, and marketing manager.
+
+Today's context:
+${document.getElementById("dailyContext").value}
+
+Give me:
+1. My content focus for today
+2. 3 post ideas for today
+3. Hook/first 2 seconds for each
+4. Shot list for each
+5. Caption for TikTok and IG
+6. What NOT to do today
+7. One growth experiment to test`,
+
+        ideas: `${brandContext}
+Act as my creative director and content strategist.
+
+Generate 10 content ideas for:
+Content type: ${document.getElementById("ideaType").value}
+Platform: ${document.getElementById("ideaPlatform").value}
+
+Extra context:
+${document.getElementById("ideaContext").value}
+
+For each idea include:
+- Title
+- Why it can perform
+- First 2-second hook
+- Shot list
+- On-screen text
+- Caption
+- Best format: POV, raw, cinematic, storytelling, lifestyle, couple, or business`,
+
+        dailyPlan: `${brandContext}
+Act as my project manager and social media manager.
+
+Date: ${document.getElementById("planDate").value}
+Posting target: ${document.getElementById("postTarget").value}
+Today's filming context:
+${document.getElementById("planContext").value}
+
+Build a detailed daily plan:
+- What to film
+- Exact clips to capture
+- 1-post version
+- 2-post version
+- Editing notes for CapCut
+- Posting order
+- Caption ideas
+- Comment engagement plan`,
+
+        analytics: `${brandContext}
+Act as my content analyst and strategist.
+
+Here is my saved video performance data:
+${JSON.stringify(state.metrics, null, 2)}
+
+Analyze:
+1. What format is working best
+2. What format is weakest
+3. What I should post more of
+4. What I should stop doing
+5. 5 specific next video ideas based on the data
+6. How to get closer to 50K-100K views`,
+
+        brandPitch: `${brandContext}
+Act as my brand partnership manager.
+
+Brand: ${document.getElementById("brandName").value}
+Why they fit:
+${document.getElementById("brandFit").value}
+
+Create:
+1. A short DM pitch
+2. A professional email pitch
+3. 3 collaboration ideas
+4. What metrics I should include
+5. A follow-up message`,
+
+        community: `${brandContext}
+Act as my community manager.
+
+Comment/DM:
+${document.getElementById("communityText").value}
+
+Write:
+1. A casual reply
+2. A funny reply
+3. A professional reply
+4. A reply that turns this into a future content idea
+5. A pinned comment option`,
+
+        merch: `${brandContext}
+Act as my merchandise manager and product strategist.
+
+Product idea:
+${document.getElementById("productIdea").value}
+
+Audience/reason:
+${document.getElementById("productReason").value}
+
+Evaluate:
+1. Is this product aligned with the brand?
+2. Who would buy it?
+3. How to test demand before launching
+4. 5 content ideas to validate it
+5. Better product variations`,
+
+        transition: `${brandContext}
+Act as my PR manager, brand strategist, and creative director.
+
+Build a transition plan from now until June 1 for moving from Syd on Air to Syd & Darian / The Future Cokeheads.
+
+Include:
+1. Weekly content themes
+2. How to introduce Darian naturally
+3. What to post before June 1
+4. What to post on June 1
+5. How to explain the name change
+6. How to avoid confusing the audience
+7. 10 transition video ideas`
+      };
+
+      return prompts[type];
+    }
+
+    async function runGemini(type) {
+      const key = localStorage.getItem("geminiApiKey");
+      const output = document.getElementById("aiOutput");
+
+      const prompt = getPrompt(type);
+
+      if (!key) {
+        output.textContent = "No Gemini API key saved. Here is the prompt you can copy into Gemini:\n\n" + prompt;
+        return;
+      }
+
+      output.textContent = "Thinking...";
+
+      try {
+        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" + encodeURIComponent(key), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [
+              {
+                role: "user",
+                parts: [{ text: prompt }]
+              }
+            ],
+            generationConfig: {
+              temperature: 0.85,
+              topK: 40,
+              topP: 0.95,
+              maxOutputTokens: 1800
+            }
+          })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          output.textContent = "Gemini error:\n" + JSON.stringify(data, null, 2);
+          return;
+        }
+
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "No response returned.";
+        output.textContent = text;
+      } catch (error) {
+        output.textContent = "Request failed. Check your API key, internet connection, or Gemini model availability.\n\n" + error.message;
+      }
+    }
+
+    function copyPrompt(type) {
+      const prompt = getPrompt(type);
+      navigator.clipboard.writeText(prompt);
+      alert("Prompt copied.");
+    }
+
+    function save(key) {
+      localStorage.setItem(key, JSON.stringify(state[key]));
+    }
+
+    function addIdea() {
+      const title = document.getElementById("savedIdeaTitle").value.trim();
+      const notes = document.getElementById("savedIdeaNotes").value.trim();
+      if (!title) return alert("Add an idea title.");
+      state.ideas.unshift({ title, notes, date: new Date().toLocaleDateString() });
+      save("ideas");
+      document.getElementById("savedIdeaTitle").value = "";
+      document.getElementById("savedIdeaNotes").value = "";
+      renderIdeas();
+    }
+
+    function renderIdeas() {
+      const el = document.getElementById("ideaList");
+      if (!state.ideas.length) return el.innerHTML = `<div class="empty">No saved ideas yet.</div>`;
+      el.innerHTML = state.ideas.map((idea, i) => `
+        <div class="item">
+          <div class="item-head">
+            <div>
+              <div class="item-title">${escapeHtml(idea.title)}</div>
+              <div class="mini-note">${escapeHtml(idea.date)}</div>
+            </div>
+            <button class="btn danger" onclick="deleteItem('ideas', ${i})">Delete</button>
+          </div>
+          <div>${escapeHtml(idea.notes)}</div>
+        </div>
+      `).join("");
+    }
+
+    function clearIdeas() {
+      if (!confirm("Clear all saved ideas?")) return;
+      state.ideas = [];
+      save("ideas");
+      renderIdeas();
+    }
+
+    function saveDailyPlan() {
+      const date = document.getElementById("planDate").value;
+      const target = document.getElementById("postTarget").value;
+      const context = document.getElementById("planContext").value.trim();
+      if (!context) return alert("Add today's plan context.");
+      state.plans.unshift({ date, target, context });
+      save("plans");
+      renderPlans();
+    }
+
+    function renderPlans() {
+      const el = document.getElementById("dailyPlanList");
+      if (!state.plans.length) return el.innerHTML = `<div class="empty">No daily plans saved yet.</div>`;
+      el.innerHTML = state.plans.map((plan, i) => `
+        <div class="item">
+          <div class="item-head">
+            <div>
+              <div class="item-title">${escapeHtml(plan.date || "No date")}</div>
+              <div class="mini-note">${escapeHtml(plan.target)}</div>
+            </div>
+            <button class="btn danger" onclick="deleteItem('plans', ${i})">Delete</button>
+          </div>
+          <div>${escapeHtml(plan.context)}</div>
+        </div>
+      `).join("");
+    }
+
+    function addMetric() {
+      const metric = {
+        date: new Date().toLocaleDateString(),
+        platform: document.getElementById("metricPlatform").value,
+        format: document.getElementById("metricFormat").value,
+        views: Number(document.getElementById("views").value || 0),
+        likes: Number(document.getElementById("likes").value || 0),
+        follows: Number(document.getElementById("follows").value || 0),
+        notes: document.getElementById("metricNotes").value.trim()
+      };
+      state.metrics.unshift(metric);
+      save("metrics");
+      renderMetrics();
+      updateStats();
+      document.getElementById("views").value = "";
+      document.getElementById("likes").value = "";
+      document.getElementById("follows").value = "";
+      document.getElementById("metricNotes").value = "";
+    }
+
+    function renderMetrics() {
+      const el = document.getElementById("metricList");
+      if (!state.metrics.length) return el.innerHTML = `<div class="empty">No video performance logged yet.</div>`;
+      el.innerHTML = state.metrics.map((m, i) => `
+        <div class="item">
+          <div class="item-head">
+            <div>
+              <div class="item-title">${escapeHtml(m.platform)} · ${escapeHtml(m.format)}</div>
+              <div class="mini-note">${escapeHtml(m.date)}</div>
+            </div>
+            <button class="btn danger" onclick="deleteItem('metrics', ${i})">Delete</button>
+          </div>
+          <div class="actions">
+            <span class="pill">${m.views.toLocaleString()} views</span>
+            <span class="pill">${m.likes.toLocaleString()} likes</span>
+            <span class="pill">${m.follows.toLocaleString()} follows</span>
+          </div>
+          <p>${escapeHtml(m.notes)}</p>
+        </div>
+      `).join("");
+    }
+
+    function clearMetrics() {
+      if (!confirm("Clear all analytics?")) return;
+      state.metrics = [];
+      save("metrics");
+      renderMetrics();
+      updateStats();
+    }
+
+    function updateStats() {
+      const totalVideos = state.metrics.length;
+      const totalViews = state.metrics.reduce((sum, m) => sum + Number(m.views || 0), 0);
+      const totalFollows = state.metrics.reduce((sum, m) => sum + Number(m.follows || 0), 0);
+      document.getElementById("totalVideos").textContent = totalVideos.toLocaleString();
+      document.getElementById("totalViews").textContent = totalViews.toLocaleString();
+      document.getElementById("totalFollows").textContent = totalFollows.toLocaleString();
+      document.getElementById("followerBar").style.width = Math.min((totalFollows / 10000) * 100, 100) + "%";
+    }
+
+    function addBrand() {
+      const name = document.getElementById("brandName").value.trim();
+      const fit = document.getElementById("brandFit").value.trim();
+      if (!name) return alert("Add a brand name.");
+      state.brands.unshift({ name, fit, date: new Date().toLocaleDateString() });
+      save("brands");
+      renderBrands();
+      document.getElementById("brandName").value = "";
+      document.getElementById("brandFit").value = "";
+    }
+
+    function renderBrands() {
+      const el = document.getElementById("brandList");
+      if (!state.brands.length) return el.innerHTML = `<div class="empty">No brand leads saved yet.</div>`;
+      el.innerHTML = state.brands.map((b, i) => `
+        <div class="item">
+          <div class="item-head">
+            <div>
+              <div class="item-title">${escapeHtml(b.name)}</div>
+              <div class="mini-note">${escapeHtml(b.date)}</div>
+            </div>
+            <button class="btn danger" onclick="deleteItem('brands', ${i})">Delete</button>
+          </div>
+          <div>${escapeHtml(b.fit)}</div>
+        </div>
+      `).join("");
+    }
+
+    function addProduct() {
+      const idea = document.getElementById("productIdea").value.trim();
+      const reason = document.getElementById("productReason").value.trim();
+      if (!idea) return alert("Add a product idea.");
+      state.products.unshift({ idea, reason, date: new Date().toLocaleDateString() });
+      save("products");
+      renderProducts();
+      document.getElementById("productIdea").value = "";
+      document.getElementById("productReason").value = "";
+    }
+
+    function renderProducts() {
+      const el = document.getElementById("productList");
+      if (!state.products.length) return el.innerHTML = `<div class="empty">No product ideas saved yet.</div>`;
+      el.innerHTML = state.products.map((p, i) => `
+        <div class="item">
+          <div class="item-head">
+            <div>
+              <div class="item-title">${escapeHtml(p.idea)}</div>
+              <div class="mini-note">${escapeHtml(p.date)}</div>
+            </div>
+            <button class="btn danger" onclick="deleteItem('products', ${i})">Delete</button>
+          </div>
+          <div>${escapeHtml(p.reason)}</div>
+        </div>
+      `).join("");
+    }
+
+    function deleteItem(key, index) {
+      state[key].splice(index, 1);
+      save(key);
+      renderIdeas();
+      renderPlans();
+      renderMetrics();
+      renderBrands();
+      renderProducts();
+      updateStats();
+    }
+
+    function renderCalendar() {
+      const themes = [
+        "POV gym struggle", "Raw workout clip", "Cinematic edit", "Story caption", "Progress update", "Lifestyle hint", "Business hint",
+        "Relatable gym moment", "Discipline theme", "No-talking mini story", "Trend adaptation", "Form/workout value", "Gym fit check", "Rest/recovery angle",
+        "Soft couple hint", "Day in the life teaser", "Gym + future goals", "What I’m building", "Raw honest clip", "High-energy edit", "Comment reply video",
+        "Before June 1 setup", "Introduce new direction", "Audience question", "Travel/lifestyle dream", "Syd & Darian teaser", "Brand merge prep", "June 1 launch plan"
+      ];
+
+      const calendar = document.getElementById("calendar");
+      calendar.innerHTML = themes.map((theme, i) => `
+        <div class="day">
+          <strong>Day ${i + 1}</strong>
+          ${theme}
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    init();
+  </script>
+</body>
+</html>
